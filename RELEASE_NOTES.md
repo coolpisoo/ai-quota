@@ -1,31 +1,29 @@
-# AI Quota 0.1.5 — Public Beta 5
+# AI Quota 0.1.7 — Public Beta 6
 
-This update improves usage tracking across sleep/wake, long-running Codex conversations, and Claude quota resets.
+Codex and Claude now refresh independently. If one service is slow or temporarily unavailable, the other can still update its quota and activity graph.
 
-## Improvements
+## What changed
 
-- Restarts live activity and graph timing after the Mac wakes, refreshes quota immediately, and retries after the network settles.
-- Keeps a valid local Codex connection when no new usage event has arrived during sleep or idle time.
-- Uses newer quota observations instead of older restored cache, and refreshes local records when the panel opens.
-- Finds recent usage from conversations started weeks or months ago.
-- Reserves space for `100%` in the menu bar so a Claude quota reset does not unexpectedly widen the item; retries numeric display after a temporary compact fallback.
-- Includes Claude connection and quota-response compatibility improvements from recent local builds.
+- After wake, AI Quota retries interrupted requests as the network recovers and respects provider retry delays.
+- Codex can show the five-hour and weekly limits together when both are available. A five-hour reset keeps the current weekly reading visible.
+- When a live Codex request fails, AI Quota can use valid local records. Check the source and last update time to see how recent the reading is.
+- Switching Claude organizations starts a new usage rate estimate so the previous organization's activity does not affect the forecast.
+- The activity graph handles replaced log files more reliably and reports read failures.
 
-## Known limitations
+## Before you install
 
-- The menu bar can still use a compact icon when there is insufficient space. Open the panel to see available quotas.
-- Live burn rate and limit times are estimates; provider values may arrive in coarse increments or with a delay.
-- The company-account Claude reset fix has automated coverage; the next real account reset still needs confirmation.
-- A clean-Mac installation test and a physical Intel Mac smoke test have not been performed for this release.
-- Provider interfaces may change or become unavailable. Updates are installed manually in this beta.
+Download the ZIP below, unzip it, quit the previous version of AI Quota, and move the app to Applications. This beta requires macOS 14 or later and supports Apple silicon and Intel. Updates are manual.
 
-AI Quota is independent and is not affiliated with, endorsed by, or sponsored by OpenAI or Anthropic.
+Quota readings depend on the provider and your plan. Local records can lag behind the provider. Usage rates and forecasts are estimates. Repeated changes to the Codex log database structure between refreshes can occasionally overcount graph activity. This does not change the reported quota.
 
-## Download verification
+This release has not been tested on a clean Mac or a physical Intel Mac. AI Quota is independent and is not affiliated with, endorsed by, or sponsored by OpenAI or Anthropic.
 
-The universal app is signed with Developer ID, notarized by Apple, and provided with a SHA-256 checksum. Apple notarization verifies the app package and does not indicate provider endorsement.
+## Verify your download
 
-`AI-Quota-0.1.5-61-macOS-arm64-x86_64.zip`
+The app is signed with Developer ID and notarized by Apple. Download both files into the same folder and run this command there.
 
-SHA-256: `dcda560cb469e38ceb4c9e6bd64a15ebca646593cb5d7d2cbbc719d66b41d649`
+```sh
+shasum -a 256 -c AI-Quota-0.1.7-81-macOS-arm64-x86_64.zip.sha256
+```
 
+The expected SHA-256 digest is `24f0612cbdf8b058fa60bf4b70a3352c8f067a377783d31fe66c1140a3140bba`.
